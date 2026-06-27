@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Resume Analysis Result</h1>
+
+    <h2>Score: {{ score }}/100</h2>
+
+    <h3>Skills Found</h3>
+    <ul>
+        {% for s in skills %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Missing Skills</h3>
+    <ul>
+        {% for m in missing %}
+        <li>{{ m }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Suggestions</h3>
+    <ul>
+        {% for s in suggestions %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Resume Text</h3>
+    <pre>{{ resume_text }}</pre>
+
+    <br>
+    <a href="/">Upload Another Resume</a>
+
+</div>
+
+</body>
+</html>
